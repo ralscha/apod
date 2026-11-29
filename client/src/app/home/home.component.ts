@@ -66,7 +66,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   apods: IApod[] = [];
   showSearchbar = false;
   searchTerm = '';
-  readonly searchbar = viewChild.required<IonSearchbar>('searchbar');
+  readonly searchbar = viewChild<IonSearchbar>('searchbar');
   private readonly apodService = inject(ApodService);
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
@@ -115,22 +115,15 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   }
 
-  trackBy(index: number, item: IApod): string | null | undefined {
-    return item.date;
-  }
-
   imageURL(apod: IApod): string {
     return `${environment.serverURL}/img/${apod.date}/n`;
   }
 
   toggleSearch(): void {
     this.showSearchbar = !this.showSearchbar;
-    setTimeout(() => {
-      const searchbar = this.searchbar();
-      if (searchbar) {
-        searchbar.setFocus();
-      }
-    }, 1);
+    if (this.showSearchbar) {
+      requestAnimationFrame(() => this.searchbar()?.setFocus());
+    }
   }
 
   clearSearch(): void {

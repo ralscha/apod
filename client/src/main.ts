@@ -2,16 +2,20 @@ import { Workbox } from 'workbox-window';
 import { provideRouter, RouteReuseStrategy, Routes, withHashLocation } from '@angular/router';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { HomeComponent } from './app/home/home.component';
-import { DetailComponent } from './app/detail/detail.component';
-import { FullComponent } from './app/full/full.component';
 import { AppComponent } from './app/app.component';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
-  { path: 'detail/:date', component: DetailComponent },
-  { path: 'full/:date', component: FullComponent },
+  {
+    path: 'detail/:date',
+    loadComponent: () => import('./app/detail/detail.component').then((m) => m.DetailComponent),
+  },
+  {
+    path: 'full/:date',
+    loadComponent: () => import('./app/full/full.component').then((m) => m.FullComponent),
+  },
   { path: '**', redirectTo: '/home' },
 ];
 

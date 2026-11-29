@@ -13,7 +13,7 @@
     "lint": "ng lint",
     "pbts": "pbjs -t static-module --es6 -w es6 ../server/src/main/protobuf/Apod.proto -o src/app/protos/apod.js && pbts --no-comments src/app/protos/apod.js -o src/app/protos/apod.d.ts",
     "sw:dev": "rimraf ./src/service-worker.js && vite build --config ./vite.sw.config.mjs --mode development --watch",
-    "sw:build": "rimraf ./dist/app/service-worker.js && vite build --config ./vite.sw.config.mjs --mode production && workbox injectManifest ./workbox-config.js"
+    "sw:build": "rimraf ./dist/app/service-worker.js && vite build --config ./vite.sw.config.mjs --mode production && node inject-manifest.mjs"
   },
   "private": true,
   "dependencies": {
@@ -23,11 +23,18 @@
     "@angular/forms": "22.3.0",
     "@angular/platform-browser": "22.3.0",
     "@angular/router": "22.3.0",
-    "@ionic/angular": "9.0.13",
+    "@ionic/angular": "9.0.14",
     "dexie": "4.4.7",
     "ionicons": "8.1.1",
     "protobufjs": "8.8.1",
     "rxjs": "7.8.2",
+    "workbox-cacheable-response": "7.4.1",
+    "workbox-core": "7.4.1",
+    "workbox-expiration": "7.4.1",
+    "workbox-precaching": "7.4.1",
+    "workbox-routing": "7.4.1",
+    "workbox-strategies": "7.4.1",
+    "workbox-window": "7.4.1",
     "tslib": "2.9.1",
     "workbox-cacheable-response": "7.4.1",
     "workbox-core": "7.4.1",
@@ -46,7 +53,7 @@
     "@ionic/angular-toolkit": "13.0.0",
     "angular-eslint": "22.8.0",
     "bread-compressor-cli": "4.1.1",
-    "eslint": "10.15.0",
+    "eslint": "10.16.0",
     "local-web-server": "5.4.2",
     "npm-run-all": "4.1.5",
     "prettier": "3.10.1",
@@ -54,7 +61,12 @@
     "rimraf": "6.1.4",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
-    "vite": "8.3.8",
-    "workbox-cli": "7.4.1"
+    "vite": "8.4.0",
+    "workbox-build": "7.4.1"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "14.0.6"
+    }
   }
 }

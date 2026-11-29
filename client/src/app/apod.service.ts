@@ -1,6 +1,6 @@
 import { Service } from '@angular/core';
 import { ApodDb, StoredApod } from './apod-db';
-import { Apods, IApod, IApods } from './protos/apod';
+import type { IApod, IApods } from './protos/apod';
 import { environment } from '../environments/environment';
 import { Subject } from 'rxjs';
 
@@ -46,15 +46,11 @@ export class ApodService {
 
     const decodedApods = apods?.apods ?? [];
     if (decodedApods.length > 0) {
-      await this.db.transaction('rw', this.db.apods, async () => {
-        for (const apod of decodedApods) {
-          const storedApod: StoredApod = {
-            ...apod,
-            titleTokens: this.getAllWords(apod.title),
-          };
-          this.db.apods.put(storedApod);
-        }
-      });
+      const entries: StoredApod[] = decodedApods.map((apod) => ({
+        ...apod,
+        titleTokens: this.getAllWords(apod.title),
+      }));
+      await this.db.transaction('rw', this.db.apods, () => this.db.apods.bulkPut(entries));
 
       this.updatesSubject.next(true);
     }
@@ -119,7 +115,7 @@ export class ApodService {
     if (!response.ok) {
       throw new Error(`Could not read APOD data: ${response.status} ${response.statusText}`);
     }
-    const buf = await response.arrayBuffer();
+    const [buf, { Apods }] = await Promise.all([response.arrayBuffer(), import('./protos/apod')]);
     return Apods.decode(new Uint8Array(buf));
   }
 }

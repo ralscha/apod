@@ -14,7 +14,7 @@
       />
     }
     <ion-buttons slot="primary">
-      <ion-button (click)="toggleSearch()">
+      <ion-button aria-label="Toggle search" (click)="toggleSearch()">
         <ion-icon
           [style.color]="searchTerm === '' ? '' : 'yellow'"
           name="search"
@@ -36,7 +36,7 @@
   </ion-refresher>
 
   <ion-list>
-    @for (apod of apods; track trackBy($index, apod)) {
+    @for (apod of apods; track apod.date) {
       <ion-item
         [detail]="false"
         [routerLink]="['/detail', apod.date]"
@@ -45,7 +45,7 @@
       >
         <ion-label>
           <div class="image">
-            <img [alt]="apod.title" [src]="imageURL(apod)" />
+            <img loading="lazy" [alt]="apod.title" [src]="imageURL(apod)" />
             <h4>
               <span>{{ apod.date }}</span>
             </h4>
